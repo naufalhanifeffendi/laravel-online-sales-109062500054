@@ -12,10 +12,11 @@ use App\Models\StockMovement;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Http\JsonResponse;
 
 class CheckoutController extends Controller
 {
-    public function store(CheckoutApiRequest $request): OrderResource
+    public function store(CheckoutApiRequest $request): JsonResponse
     {
         $data = $request->validated();
         $user = $request->user();
